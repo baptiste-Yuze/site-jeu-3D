@@ -1,0 +1,755 @@
+/* Les styles de ton jeu : tes couleurs et tes animations. */
+
+/* ==================== Jour 1 : le hero ==================== */
+
+/* Étape 1 : les couleurs de ton jeu. */
+:root {
+  --fond: #0d1f0a;
+  --texte: #ddeac6;
+  --texte-doux: #4a6a35;
+  --accent: #8b1a00;
+  --decor: #1a3a0a;
+}
+
+/* Étape 2 : l'entrée du texte */
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.entree {
+  animation: monte 480ms ease-out both;
+  animation-delay: calc(var(--i) * 120ms + 300ms);
+}
+
+/* Étape 4 : les étoiles */
+@keyframes scintille {
+  0%, 100% {
+    transform: scale(0.7);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+.etoile {
+  animation: scintille 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -370ms);
+}
+
+/* Étape 5 : la planète */
+@keyframes derive {
+  to {
+    transform: translate(-40px, 30px) rotate(20deg);
+  }
+}
+
+.planete {
+  animation: derive 14s ease-in-out infinite alternate;
+}
+
+/* Étape 6 : la mascotte */
+@keyframes flotte {
+  from { transform: translateY(-10px); }
+  to   { transform: translateY(10px); }
+}
+
+@keyframes ombre-suit {
+  from { transform: scale(0.8); }
+  to   { transform: scale(1.1); }
+}
+
+@keyframes vibre {
+  from { transform: scaleX(0.85); }
+  to   { transform: scaleX(1.1); }
+}
+
+.comete {
+  animation: flotte 1.6s ease-in-out infinite alternate;
+}
+
+.ombre {
+  animation: ombre-suit 1.6s ease-in-out infinite alternate;
+}
+
+.comete__queue {
+  transform-origin: right center;
+  animation: vibre 400ms ease-in-out infinite alternate;
+}
+
+/* Étape 7 : le bouton */
+@keyframes halo {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.35, 1.8);
+    opacity: 0;
+  }
+}
+
+.bouton {
+  position: relative;
+  transition: transform 150ms ease-out;
+}
+
+.bouton:hover {
+  transform: translateY(-4px);
+}
+
+.bouton:active {
+  background-color: #5a1000;
+  transform: scale(0.98);
+}
+
+.bouton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: inherit;
+  animation: halo 1.8s ease-out infinite;
+}
+
+/* Mascotte : humain qui fuit */
+.perso {
+  position: relative;
+  width: 90px;
+  height: 160px;
+  animation: flotte 1.6s ease-in-out infinite alternate;
+}
+
+.perso__tete {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #c8956c;
+  box-shadow: 0 0 18px 6px rgba(139, 26, 0, 0.5);
+}
+
+.perso__corps {
+  position: absolute;
+  left: 50%;
+  top: 42px;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 50px;
+  border-radius: 8px 8px 4px 4px;
+  background: var(--accent);
+  box-shadow: 0 0 24px 8px rgba(139, 26, 0, 0.35);
+}
+
+.perso__bras {
+  position: absolute;
+  width: 10px;
+  height: 42px;
+  border-radius: 5px;
+  background: var(--accent);
+  top: 46px;
+  transform-origin: top center;
+}
+
+.perso__bras--g {
+  left: 15px;
+  animation: bras-g 0.45s ease-in-out infinite alternate;
+}
+
+.perso__bras--d {
+  right: 15px;
+  animation: bras-d 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes bras-g {
+  from { transform: rotate(-45deg); }
+  to   { transform: rotate(25deg); }
+}
+
+@keyframes bras-d {
+  from { transform: rotate(25deg); }
+  to   { transform: rotate(-45deg); }
+}
+
+.perso__jambe {
+  position: absolute;
+  width: 12px;
+  height: 56px;
+  border-radius: 6px;
+  background: #1a2a10;
+  top: 86px;
+  transform-origin: top center;
+}
+
+.perso__jambe--g {
+  left: 22px;
+  animation: jambe-g 0.45s ease-in-out infinite alternate;
+}
+
+.perso__jambe--d {
+  right: 22px;
+  animation: jambe-d 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes jambe-g {
+  from { transform: rotate(-28deg); }
+  to   { transform: rotate(28deg); }
+}
+
+@keyframes jambe-d {
+  from { transform: rotate(28deg); }
+  to   { transform: rotate(-28deg); }
+}
+
+.hero__mascotte {
+  transition: transform 300ms cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+
+.hero__mascotte:hover {
+  transform: translateY(-16px) rotate(-6deg);
+}
+
+/* Décor forêt */
+.lune {
+  position: absolute;
+  right: 8%;
+  top: 6%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: #4a2200;
+  box-shadow: 0 0 80px 30px rgba(139, 26, 0, 0.18);
+  opacity: 0.28;
+  animation: derive 20s ease-in-out infinite alternate;
+}
+
+.arbre,
+.luciole {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+
+.arbre {
+  width: 8px;
+  height: 50px;
+  background: #0f2008;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  opacity: 0.6;
+  animation: derive-pierre 9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -2.1s);
+}
+
+@keyframes derive-pierre {
+  from { transform: translateY(-8px) scaleX(0.9); opacity: 0.6; }
+  to   { transform: translateY(8px)  scaleX(1.1); opacity: 0.4; }
+}
+
+.luciole {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #aadd44;
+  box-shadow: 0 0 8px 3px rgba(170, 221, 68, 0.7);
+  animation: vole-luciole 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.5s);
+}
+
+@keyframes vole-luciole {
+  0%   { transform: translate(0, 0);         opacity: 0;   }
+  10%  { opacity: 1; }
+  50%  { transform: translate(20px, -60px);  opacity: 0.8; }
+  90%  { opacity: 0.6; }
+  100% { transform: translate(-10px, -120px); opacity: 0;  }
+}
+
+/* Étape 10 : ta barre de navigation */
+@keyframes descend {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+.barre {
+  animation: descend 400ms ease-out both;
+}
+
+.barre__liens a {
+  position: relative;
+}
+
+.barre__liens a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms ease;
+}
+
+.barre__liens a:hover::after,
+.barre__liens a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Étape 11 : prefers-reduced-motion */
+@keyframes apparait {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lune,
+  .arbre,
+  .luciole,
+  .perso,
+  .ombre,
+  .perso__bras,
+  .perso__jambe,
+  .bouton::after {
+    animation: none;
+  }
+  .entree,
+  .barre {
+    animation-name: apparait;
+  }
+  .bouton,
+  .hero__mascotte {
+    transition: none;
+  }
+  .etape {
+    animation: none;
+  }
+}
+
+/* ==================== Jour 2, TP 1 : les cartes et le cube ==================== */
+
+/* Les cartes */
+.picto--tir {
+  background: var(--texte);
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+.picto--touches {
+  height: 72px;
+  top: 28px;
+  border-radius: 0;
+  background: var(--texte);
+  clip-path: polygon(
+    35% 0%,  65% 0%,  65% 35%, 100% 35%, 100% 65%,
+    65% 65%, 65% 100%, 35% 100%, 35% 65%, 0% 65%,
+    0% 35%,  35% 35%
+  );
+  opacity: 0.85;
+}
+.picto--danger {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--accent) 18%,
+    transparent 18%,
+    transparent 55%,
+    var(--accent) 55%,
+    var(--accent) 78%,
+    transparent 78%
+  );
+}
+.carte {
+  perspective: 1000px;
+}
+.carte__interieur {
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.carte:hover .carte__interieur,
+.carte:focus .carte__interieur {
+  transform: rotateY(180deg);
+}
+.carte__face,
+.carte__dos {
+  backface-visibility: hidden;
+}
+.carte__dos {
+  transform: rotateY(180deg);
+}
+
+/* Le cube */
+.vitrine {
+  perspective: 800px;
+}
+.cube {
+  transform-style: preserve-3d;
+  animation: tourne-cube 12s linear infinite;
+}
+@keyframes tourne-cube {
+  from { transform: rotateX(-20deg) rotateY(0deg); }
+  to   { transform: rotateX(-20deg) rotateY(360deg); }
+}
+.cube__face--avant   { transform: translateZ(80px); }
+.cube__face--droite  { transform: rotateY(90deg)   translateZ(80px); }
+.cube__face--arriere { transform: rotateY(180deg)  translateZ(80px); }
+.cube__face--gauche  { transform: rotateY(-90deg)  translateZ(80px); }
+.cube__face--haut    { transform: rotateX(90deg)   translateZ(80px); }
+.cube__face--bas     { transform: rotateX(-90deg)  translateZ(80px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .carte__interieur {
+    transition: none;
+  }
+  .cube {
+    animation: none;
+    transform: rotateX(-20deg) rotateY(30deg);
+  }
+}
+
+/* ==================== Jour 2, TP 2 : responsive et scroll ==================== */
+
+/* La page s'adapte */
+.cartes {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.section__titre {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+}
+
+@media (max-width: 700px) {
+  .barre__liens {
+    display: none;
+  }
+
+  .etapes {
+    grid-template-columns: 1fr;
+  }
+
+  .vitrine {
+    height: 280px;
+  }
+
+  .cube {
+    scale: 0.7;
+  }
+}
+
+/* La page réagit au défilement */
+@keyframes remplit {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .progression {
+    transform-origin: left;
+    animation: remplit linear both;
+    animation-timeline: scroll();
+  }
+  .etape {
+    animation: arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+.vitrine--jeu {
+  height: min(70vh, 560px);
+}
+
+/* ==================== Les écrans du jeu ==================== */
+
+.ecran {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, auto);
+  place-content: safe center; /* safe : défile au lieu de couper si c'est trop haut */
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  overflow-y: auto;
+  text-align: center;
+  background: color-mix(in oklab, var(--fond) 78%, transparent);
+}
+/* display: grid écraserait l'attribut hidden : on le rétablit. */
+.ecran[hidden],
+.ecran [hidden] {
+  display: none;
+}
+.ecran h3 {
+  margin: 0;
+  font-size: 2.4rem;
+  line-height: 1.15;
+}
+.ecran p {
+  max-width: 40ch;
+  margin: 0;
+  /* --texte-doux est trop sombre pour se lire ici : on l'éclaircit */
+  color: color-mix(in oklab, var(--texte-doux) 35%, var(--texte));
+}
+.ecran strong {
+  color: var(--texte);
+  font-size: 1.4em;
+}
+.ecran .ecran__alerte {
+  color: #f0735c;
+}
+.ecran .ecran__info {
+  color: #aadd44;
+}
+.ecran__rangee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ecran .bouton {
+  padding: 12px 32px;
+  border: 0;
+  color: var(--texte);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ecran .bouton--discret {
+  background: color-mix(in oklab, var(--texte) 14%, var(--fond));
+  font-weight: 600;
+}
+.ecran .bouton--discret:hover {
+  background: color-mix(in oklab, var(--texte) 24%, var(--fond));
+}
+/* L'onde animée reste réservée au bouton principal */
+.ecran .bouton--discret::after {
+  content: none;
+}
+.ecran .bouton:focus-visible,
+.ecran input:focus-visible {
+  outline: 2px solid #aadd44;
+  outline-offset: 3px;
+}
+.ecran input {
+  width: 11em;
+  padding: 11px 14px;
+  border: 1px solid color-mix(in oklab, var(--texte) 50%, transparent);
+  border-radius: 8px;
+  background: var(--fond);
+  color: var(--texte);
+  font: inherit;
+}
+
+/* Écran des commandes */
+.touches {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 10px 20px;
+  margin: 4px 0;
+  text-align: left;
+}
+.touches dt {
+  text-align: right;
+}
+.touches dd {
+  margin: 0;
+}
+.touches kbd {
+  padding: 2px 8px;
+  border: 1px solid color-mix(in oklab, var(--texte) 45%, transparent);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+/* Tableau des scores */
+.classement {
+  width: min(380px, 70vw);
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.classement li {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 4px 10px;
+  border-bottom: 1px solid color-mix(in oklab, var(--texte) 16%, transparent);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.classement span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.classement .classement__moi {
+  background: var(--accent);
+  font-weight: 700;
+}
+
+/* Le compteur de distance, pendant la course */
+.hud-distance {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  color: #aadd44;
+  text-align: right;
+  text-shadow: 0 0 10px rgb(170 221 68 / 0.7);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+}
+.hud-distance strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.hud-distance span {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* La jauge de la lanterne, en haut à gauche */
+.hud-lanterne {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #aadd44;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+  user-select: none;
+}
+.hud-lanterne__nom {
+  margin-right: 6px;
+}
+.hud-lanterne__point {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: opacity 200ms;
+}
+
+/* ==================== Le jeu sur téléphone ==================== */
+
+/* Deux versions de certains textes : clavier, ou écran tactile */
+.si-tactile,
+.bouton-pause {
+  display: none;
+}
+
+/* Le doigt pilote le jeu : il ne doit ni défiler, ni zoomer, ni sélectionner */
+#scene {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: coarse) {
+  .si-clavier {
+    display: none;
+  }
+  span.si-tactile {
+    display: inline;
+  }
+  p.si-tactile {
+    display: block;
+  }
+  dl.si-tactile {
+    display: grid;
+  }
+
+  /* Bouton pause : deux barres dessinées en CSS */
+  .bouton-pause:not([hidden]) {
+    position: absolute;
+    top: calc(4px + env(safe-area-inset-top));
+    right: calc(6px + env(safe-area-inset-right));
+    z-index: 1;
+    display: block;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: linear-gradient(90deg, var(--texte) 35%, transparent 35% 65%, var(--texte) 65%)
+      center / 18px 20px no-repeat;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hud-distance {
+    top: calc(10px + env(safe-area-inset-top));
+    right: calc(62px + env(safe-area-inset-right));
+  }
+  .hud-lanterne {
+    top: calc(20px + env(safe-area-inset-top));
+    left: calc(16px + env(safe-area-inset-left));
+  }
+}
+
+/* Pendant la course (classe posée par main.js sur les écrans tactiles) */
+.vitrine--plein {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 0;
+}
+.sans-defilement {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+@media (max-width: 700px) {
+  .hud-lanterne__nom {
+    display: none;
+  }
+  .ecran {
+    padding: 16px;
+  }
+}
+
+/* Téléphone couché : peu de hauteur, donc on resserre les écrans */
+@media (max-height: 500px) {
+  .vitrine--jeu:not(.vitrine--plein) {
+    height: max(260px, 100svh - 24px);
+  }
+  .ecran {
+    gap: 8px;
+    padding: 12px max(24px, env(safe-area-inset-left));
+  }
+  .ecran h3 {
+    font-size: 1.7rem;
+  }
+  .ecran .bouton {
+    padding: 9px 26px;
+  }
+}

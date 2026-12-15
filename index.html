@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>DEAD WOOD</title>
+    <meta name="description" content="DEAD WOOD, un jeu de course en 3D : fuis le Wendigo dans la forêt, esquive les obstacles et garde ta lanterne allumée." />
+    <!-- L'icône de l'onglet : une luciole. %23 remplace le # de la couleur. -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23aadd44'/%3E%3C/svg%3E" />
+    <!-- base.css pose la mise en page. style.css est à toi : couleurs et animations. -->
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Jour 2, TP 2 : la barre qui suit le défilement de la page. -->
+    <div class="progression" aria-hidden="true"></div>
+
+    <header class="barre">
+      <a class="logo" href="#">DEAD WOOD</a>
+      <nav class="barre__liens">
+        <a href="#jeu">Le jeu</a>
+        <a href="#regles">Les règles</a>
+        <a href="#jouer">Jouer</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Jour 1 : le hero -->
+      <section class="hero">
+        <div class="decor" aria-hidden="true">
+          <span class="lune"></span>
+          <span class="arbre" style="--x:  8%; --y: 50%; --i: 0"></span>
+          <span class="arbre" style="--x: 28%; --y: 38%; --i: 1"></span>
+          <span class="arbre" style="--x: 55%; --y: 58%; --i: 2"></span>
+          <span class="arbre" style="--x: 78%; --y: 42%; --i: 3"></span>
+          <span class="luciole" style="--x: 14%; --y: 95%; --i: 0"></span>
+          <span class="luciole" style="--x: 32%; --y: 90%; --i: 1"></span>
+          <span class="luciole" style="--x: 60%; --y: 93%; --i: 2"></span>
+          <span class="luciole" style="--x: 82%; --y: 92%; --i: 3"></span>
+        </div>
+
+        <div class="hero__texte">
+          <p class="surtitre entree" style="--i: 0">Jeu de survie en forêt</p>
+          <h1 class="titre entree" style="--i: 1">DEAD WOOD</h1>
+          <p class="pitch entree" style="--i: 2">Fuis à travers la forêt. Le Wendigo est dans ton dos.</p>
+          <a class="bouton entree" style="--i: 3" href="#jouer">Jouer</a>
+        </div>
+
+        <div class="hero__mascotte" aria-hidden="true">
+          <div class="perso">
+            <span class="perso__tete"></span>
+            <span class="perso__corps"></span>
+            <span class="perso__bras perso__bras--g"></span>
+            <span class="perso__bras perso__bras--d"></span>
+            <span class="perso__jambe perso__jambe--g"></span>
+            <span class="perso__jambe perso__jambe--d"></span>
+          </div>
+          <span class="ombre"></span>
+        </div>
+      </section>
+
+      <!-- Jour 2, TP 1 : trois cartes qui se retournent -->
+      <section class="section" id="jeu">
+        <h2 class="section__titre">Le jeu</h2>
+        <p class="section__intro">Trois choses à savoir avant d'entrer dans la forêt. <span class="si-clavier">Survole une carte, ou sélectionne-la au clavier.</span><span class="si-tactile">Touche une carte pour la retourner.</span></p>
+
+        <div class="cartes">
+          <article class="carte" tabindex="0">
+            <div class="carte__interieur">
+              <div class="carte__face">
+                <span class="picto picto--tir" aria-hidden="true"></span>
+                <h3>Fuis</h3>
+                <p>le Wendigo</p>
+              </div>
+              <div class="carte__dos">
+                <h3>Cours pour survivre</h3>
+                <p>Au moindre choc, le Wendigo te rattrape. Va le plus loin possible.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="carte" tabindex="0">
+            <div class="carte__interieur">
+              <div class="carte__face">
+                <span class="picto picto--danger" aria-hidden="true"></span>
+                <h3>Esquive</h3>
+                <p>les obstacles</p>
+              </div>
+              <div class="carte__dos">
+                <h3>Saute ou contourne</h3>
+                <p>Les petits obstacles se sautent. Les grands se contournent.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="carte" tabindex="0">
+            <div class="carte__interieur">
+              <div class="carte__face">
+                <span class="picto picto--touches" aria-hidden="true"></span>
+                <h3>Bouge</h3>
+                <p>ton personnage</p>
+              </div>
+              <div class="carte__dos">
+                <h3>Trois couloirs</h3>
+                <p class="si-clavier">Flèches gauche et droite pour changer de couloir. Espace pour sauter.</p>
+                <p class="si-tactile">Glisse le doigt pour changer de couloir. Touche l'écran pour sauter.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Jour 2, TP 2 : des étapes qui apparaissent au défilement -->
+      <section class="section" id="regles">
+        <h2 class="section__titre">Les règles</h2>
+        <p class="section__intro">Une créature, une lanterne, et la forêt devant toi. Voici comment la chasse se déroule.</p>
+
+        <ol class="etapes">
+          <li class="etape">
+            <h3>La traque</h3>
+            <p>Le Wendigo part juste derrière toi. Cours sans faute et tu le distances un peu.</p>
+          </li>
+          <li class="etape">
+            <h3>La lanterne</h3>
+            <p>Ramasse les lucioles : elles t'éclairent quelques secondes, puis s'éteignent. Moins tu en as, moins tu vois loin.</p>
+          </li>
+          <li class="etape">
+            <h3>L'accélération</h3>
+            <p>La course va de plus en plus vite, et les lucioles se font rares. Chaque choc te ralentit et affaiblit ta lumière.</p>
+          </li>
+          <li class="etape">
+            <h3>La fin</h3>
+            <p>S'il te rattrape ou si ta lanterne s'éteint, c'est terminé. Ton score, c'est la distance parcourue.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="jouer">
+        <h2 class="section__titre">À toi de jouer</h2>
+        <p class="section__intro">
+          <span class="si-clavier">Flèche gauche et flèche droite pour changer de couloir.</span>
+          <span class="si-tactile">Glisse le doigt pour changer de couloir, touche l'écran pour sauter.</span>
+        </p>
+
+        <div class="vitrine vitrine--jeu">
+          <canvas id="scene" aria-label="Le jeu"></canvas>
+
+          <button class="bouton-pause" type="button" id="pause-btn" aria-label="Pause" hidden></button>
+
+          <!-- Les écrans du jeu : des blocs HTML posés par-dessus le canvas.
+               menu.js en montre un à la fois avec l'attribut hidden. -->
+          <div class="ecran" id="ecran-menu">
+            <p class="ecran__alerte" id="menu-alerte">Le Wendigo est dans ton dos</p>
+            <h3 id="menu-titre">DEAD WOOD</h3>
+            <p class="ecran__info" id="menu-info">Cours le plus loin possible.</p>
+            <button class="bouton" type="button" id="jouer-btn">Jouer</button>
+            <button class="bouton bouton--discret" type="button" data-action="classement">Classement</button>
+            <button class="bouton bouton--discret" type="button" data-action="commandes">Commandes</button>
+            <button class="bouton bouton--discret" type="button" data-action="quitter" id="abandonner-btn" hidden>Abandonner</button>
+          </div>
+
+          <div class="ecran" id="ecran-commandes" hidden>
+            <h3>Commandes</h3>
+            <dl class="touches si-clavier">
+              <dt><kbd>←</kbd> <kbd>→</kbd> ou <kbd>Q</kbd> <kbd>D</kbd></dt><dd>Changer de couloir</dd>
+              <dt><kbd>Espace</kbd></dt><dd>Sauter les petits obstacles</dd>
+              <dt><kbd>Entrée</kbd></dt><dd>Lancer la course</dd>
+              <dt><kbd>Échap</kbd> ou <kbd>P</kbd></dt><dd>Pause</dd>
+            </dl>
+            <dl class="touches si-tactile">
+              <dt>Glisse le doigt</dt><dd>Changer de couloir</dd>
+              <dt>Touche l'écran</dt><dd>Sauter les petits obstacles</dd>
+            </dl>
+            <p>Les grands obstacles ne se sautent pas : contourne-les. Ramasse les lucioles : si ta lanterne s'éteint, il te trouve.</p>
+            <button class="bouton bouton--discret" type="button" data-action="retour">Retour</button>
+          </div>
+
+          <div class="ecran" id="ecran-classement" hidden>
+            <h3>Classement</h3>
+            <p id="classement-vide">Personne n'est encore revenu de la forêt.</p>
+            <ol class="classement" id="classement-liste"></ol>
+            <div class="ecran__rangee">
+              <button class="bouton" type="button" data-action="rejouer" id="classement-rejouer" hidden>Rejouer</button>
+              <button class="bouton bouton--discret" type="button" data-action="retour" id="classement-retour">Retour</button>
+            </div>
+          </div>
+
+          <div class="ecran" id="ecran-fin" hidden>
+            <p class="ecran__alerte" id="fin-cause">Le Wendigo t'a eu</p>
+            <h3>Game over</h3>
+            <p>Distance <strong id="score-final">0</strong> m, record <strong id="record">0</strong> m</p>
+            <p class="ecran__info" id="fin-bilan"></p>
+            <form class="ecran__rangee" id="nom-form">
+              <label for="nom-champ">Ton nom</label>
+              <input id="nom-champ" type="text" maxlength="12" autocomplete="off" spellcheck="false" />
+              <button class="bouton bouton--discret" type="submit">Enregistrer</button>
+            </form>
+            <div class="ecran__rangee">
+              <button class="bouton" type="button" data-action="rejouer" id="rejouer-btn">Rejouer</button>
+              <button class="bouton bouton--discret" type="button" data-action="quitter">Menu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <p>DEAD WOOD, un projet du module INFET15.</p>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
