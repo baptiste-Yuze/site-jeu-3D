@@ -608,7 +608,7 @@ function allerADroite() {
   if (enPortrait) dasherGauche(); else dasherDroite();
 }
 
-const TOUCHES_JEU = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'q', 'd'];
+const TOUCHES_JEU = ['ArrowUp', 'ArrowDown', ' ', 'z', 's'];
 
 window.addEventListener('keydown', (evenement) => {
   // Échap ou P : met en pause / reprend
@@ -629,8 +629,9 @@ window.addEventListener('keydown', (evenement) => {
   if (!TOUCHES_JEU.includes(evenement.key)) return;
   evenement.preventDefault();
   if (evenement.repeat) return;
-  if (evenement.key === 'ArrowLeft'  || evenement.key === 'q') allerAGauche();
-  if (evenement.key === 'ArrowRight' || evenement.key === 'd') allerADroite();
+  // Haut : vers le couloir du fond. Bas : vers le couloir le plus proche de nous.
+  if (evenement.key === 'ArrowUp'   || evenement.key === 'z') dasherDroite();
+  if (evenement.key === 'ArrowDown' || evenement.key === 's') dasherGauche();
   if (evenement.key === ' ') sauter();
 });
 
