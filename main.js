@@ -237,34 +237,103 @@ function crete(distanceX, hauteurMax, couleurCrete, graine) {
 crete(85, 16, 0x0d160b, 1.3);
 crete(70, 10, 0x0a1209, 4.1);
 
+// ─── Couloirs ─────────────────────────────────────────────────────────────────
+// La position de chaque couloir sur l'axe X.
+const COULOIRS = [-1.8, 0, 1.8];
+
 // ─── Sol ─────────────────────────────────────────────────────────────────────
-// Un grand sol qui se perd dans la brume…
+// De l'herbe partout, et un chemin de terre par couloir. Les dessins se répètent
+// tous les MOTIF unités : il suffit de décaler la texture pour faire défiler le sol.
+const MOTIF = 8;
+const LARGEUR_CHEMIN = 1.45;   // les couloirs sont espacés de 1,8 : il reste de l'herbe entre eux
+const LONGUEUR_SOL = 240;
+const texturesSol = [];        // celles que la boucle fait défiler
+
+function textureSol(dessin) {
+  const t = textureCanvas(512, dessin);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();   // net même vu de très biais
+  texturesSol.push(t);
+  return t;
+}
+
+// Dessine une tache ; si elle dépasse en haut ou en bas, on la redessine de l'autre
+// côté, pour que le motif se répète sans couture.
+function tache(ctx, n, x, y, rx, ry, teinte) {
+  ctx.fillStyle = teinte;
+  for (const decalage of [-n, 0, n]) {
+    ctx.beginPath();
+    ctx.ellipse(x, y + decalage, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+const texHerbe = textureSol((ctx, n) => {
+  ctx.fillStyle = '#e6e6e6';   // en gris : la couleur vient du matériau
+  ctx.fillRect(0, 0, n, n);
+  for (let i = 0; i < 1400; i++) {
+    const clair = Math.random() < 0.5;
+    tache(ctx, n, Math.random() * n, Math.random() * n, 1 + Math.random() * 2, 3 + Math.random() * 6,
+      clair ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.25)');
+  }
+});
+texHerbe.repeat.set(LONGUEUR_SOL / MOTIF, LONGUEUR_SOL / MOTIF);
+
 const sol = new THREE.Mesh(
-  new THREE.PlaneGeometry(240, 240),
-  new THREE.MeshStandardMaterial({ color: couleur('--decor') }),
+  new THREE.PlaneGeometry(LONGUEUR_SOL, LONGUEUR_SOL),
+  new THREE.MeshStandardMaterial({ color: couleur('--decor'), map: texHerbe, roughness: 1 }),
 );
 sol.rotation.x = -Math.PI / 2;
 sol.position.set(0, -1.01, 0);
 scene.add(sol);
 
-// …et un sentier de terre sous les trois couloirs
-const sentier = new THREE.Mesh(
-  new THREE.PlaneGeometry(6.4, 240),
-  new THREE.MeshStandardMaterial({ color: 0x2b2714, roughness: 1 }),
-);
-sentier.rotation.x = -Math.PI / 2;
-sentier.position.set(0, -1, 0);
-scene.add(sentier);
+// La terre : bords irréguliers (le reste du dessin est transparent), ornières et cailloux
+const texTerre = textureSol((ctx, n) => {
+  const bord = (y, phase) => n * (0.06
+    + 0.022 * Math.sin((y / n) * Math.PI * 2 * 3 + phase)
+    + 0.014 * Math.sin((y / n) * Math.PI * 2 * 7 + phase * 2));
+  ctx.beginPath();
+  for (let y = 0; y <= n; y += 4) ctx.lineTo(bord(y, 0), y);
+  for (let y = n; y >= 0; y -= 4) ctx.lineTo(n - bord(y, 2), y);
+  ctx.closePath();
+  ctx.fillStyle = '#6b4a2b';
+  ctx.fill();
+  ctx.globalCompositeOperation = 'source-atop';   // la suite ne déborde pas de la terre
 
-// ─── Grille ───────────────────────────────────────────────────────────────────
-const grille = new THREE.GridHelper(126, 70, couleur('--texte'), couleur('--texte'));
-grille.position.set(0, -0.98, 0);
-grille.material.transparent = true;
-grille.material.opacity = 0.14;
-scene.add(grille);
+  // Bords plus sombres : le chemin a l'air creusé
+  const g = ctx.createLinearGradient(0, 0, n, 0);
+  g.addColorStop(0, 'rgba(25,14,5,0.85)');
+  g.addColorStop(0.22, 'rgba(25,14,5,0)');
+  g.addColorStop(0.78, 'rgba(25,14,5,0)');
+  g.addColorStop(1, 'rgba(25,14,5,0.85)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, n, n);
+
+  for (let i = 0; i < 260; i++) {
+    tache(ctx, n, Math.random() * n, Math.random() * n, 8 + Math.random() * 26, 4 + Math.random() * 9,
+      Math.random() < 0.5 ? 'rgba(140,100,60,0.16)' : 'rgba(35,20,8,0.18)');
+  }
+  for (let i = 0; i < 70; i++) {                  // cailloux, avec leur ombre
+    const x = n * (0.12 + Math.random() * 0.76), y = Math.random() * n, r = 3 + Math.random() * 6;
+    tache(ctx, n, x + 2, y + 1, r, r * 0.4, 'rgba(20,12,5,0.6)');
+    tache(ctx, n, x, y, r, r * 0.35, 'rgba(165,140,110,0.75)');
+  }
+});
+texTerre.repeat.set(1, LONGUEUR_SOL / MOTIF);
+
+const matTerre = new THREE.MeshStandardMaterial({
+  map: texTerre, transparent: true, depthWrite: false, roughness: 1,
+});
+for (const x of COULOIRS) {
+  const chemin = new THREE.Mesh(new THREE.PlaneGeometry(LARGEUR_CHEMIN, LONGUEUR_SOL), matTerre);
+  chemin.rotation.x = -Math.PI / 2;
+  chemin.position.set(x, -1, 0);
+  chemin.renderOrder = -1;   // dessiné avant les ombres et la brume
+  scene.add(chemin);
+}
 
 // ─── Forêt dense ──────────────────────────────────────────────────────────────
-// Un vrai mur d'arbres derrière le sentier : des rangées serrées et décalées, des
+// Un vrai mur d'arbres derrière les chemins : des rangées serrées et décalées, des
 // buissons au pied pour boucher le bas, et un fond noir derrière. On ne voit pas à travers.
 // Chaque rangée est un motif de PERIODE unités répété : on peut la faire glisser
 // en boucle sans que ça se voie. Tous les arbres d'une rangée sont dessinés d'un
@@ -576,9 +645,6 @@ lanterne.add(lumLanterne);
 lanterne.position.y = -0.20;
 brasD.bas.add(lanterne);
 
-// ─── Couloirs ─────────────────────────────────────────────────────────────────
-// La position de chaque couloir sur l'axe X.
-const COULOIRS = [-1.8, 0, 1.8];
 // Le numéro du couloir visé : 0 à gauche, 1 au milieu, 2 à droite.
 let couloir = 1;
 
@@ -1206,7 +1272,7 @@ function replacerDecor(decor) {
 }
 
 function creerDecor(cote, typeImpose) {
-  // Côté caméra (gauche) : seulement des éléments bas, pour ne pas cacher le sentier.
+  // Côté caméra (gauche) : seulement des éléments bas, pour ne pas cacher les chemins.
   const rand = cote === 'gauche' ? 0.68 + Math.random() * 0.32 : Math.random();
   const type = typeImpose ? typeImpose
              : rand < 0.45 ? 'arbre'
@@ -1310,7 +1376,7 @@ for (let i = 0; i < 18; i++) creerDecor('gauche');
 for (let i = 0; i < 26; i++) creerDecor('droite');
 
 // ─── Arbres au premier plan ───────────────────────────────────────────────────
-// De grands arbres passent entre la caméra et le sentier. Très rares au départ,
+// De grands arbres passent entre la caméra et les chemins. Très rares au départ,
 // ils se rapprochent les uns des autres plus la course est longue.
 const ESPACE_DEBUT = 45;      // distance entre deux arbres au début de la course
 const ESPACE_FIN   = 12;      // distance minimale, pour toujours voir où on court
@@ -1757,7 +1823,7 @@ function boucle(temps) {
   // Défilement du décor
   distance += v * delta;
   if (etat === 'jeu') majScore();
-  grille.position.z = -(distance % 1.8);
+  for (const t of texturesSol) t.offset.y = -(distance % MOTIF) / MOTIF;
 
   // ── Collisions ────────────────────────────────────────────────────
   if (etat === 'jeu') {
